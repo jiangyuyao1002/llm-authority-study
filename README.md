@@ -31,6 +31,8 @@ The core score replay uses only Python's standard library and makes no model cal
 
 ```bash
 python qa/audit_replay.py
+# Optional: retain the machine-readable verification record
+python qa/audit_replay.py --out qa/replay_audit_latest.json
 ```
 
 For the reference sensitivity, install NumPy and follow `revision9/README.md`.
