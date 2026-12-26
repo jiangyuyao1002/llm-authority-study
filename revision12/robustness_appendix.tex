@@ -1,0 +1,49 @@
+\subsection*{Parser-robustness tables}
+\begin{table}[H]\centering\small
+\caption{\textbf{Policy contrasts after imposing observed fence rates.} Entries are binding minus boundary joint correctness in percentage points under correction, with 95\% intervals. Columns 3--5 reject fenced reports at the rates shown in the header (boundary/binding), independently of correctness. An asterisk marks a conclusion that differs from the normalized contrast; a dagger marks those with an interval limit exactly at zero. Tipping is the rejection rate of the better policy that cancels the expected contrast.}
+\label{tab:robust-rates}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrr}\toprule
+ & & E1 Qwen3.5-Plus & E2 Qwen3.5-Plus & E2 DeepSeek-V3 & \\
+Contrast & Normalized & 54\%/25\% & 33\%/54\% & 96\%/92\% & Tipping\\\midrule
+E1 Qwen-Plus & $77.1$ & $60.9$ [$45.8$, $77.1$] & $33.2$ [$16.7$, $50.0$] & $6.9^{*\dagger}$ [$0.0$, $14.6$] & 88.1\%\\
+E1 Qwen3.5-Plus & $-2.1$ & $27.6^{*}$ [$8.3$, $45.8$] & $-21.8^{*}$ [$-41.7$, $-2.1$] & $4.0$ [$-6.2$, $14.6$] & 2.1\%\\
+E2 DeepSeek-V3 & $45.8$ & $38.0$ [$16.7$, $58.3$] & $18.4^{*\dagger}$ [$0.0$, $37.5$] & $4.3^{*}$ [$-4.2$, $12.5$] & 78.6\%\\
+E2 Qwen-Plus & $37.5$ & $29.3$ [$12.5$, $50.0$] & $16.3^{*\dagger}$ [$0.0$, $33.3$] & $3.3^{*\dagger}$ [$0.0$, $12.5$] & 90.0\%\\
+E2 Qwen3.5-Plus & $33.3$ & $35.9$ [$12.5$, $58.3$] & $7.5^{*}$ [$-16.7$, $29.2$] & $4.3^{*}$ [$-4.2$, $16.7$] & 47.1\%\\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{table}[H]\centering\small
+\caption{\textbf{Reports kept unchanged / accepted with different content, by perturbation and acceptance rule.} Each cell covers the 2,230 responses with a reference report; the remainder were rejected. For conflicting objects, unchanged means that the original report was selected. The 21 reports kept under a changed value type have Experiment 2 answers that are not plain numbers and were left as they were.}
+\label{tab:robust-grid}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}\toprule
+Perturbation & Strict & Fence & First object & Repair & Coerce & Guarded\\\midrule
+None (recorded text) & 1,503/0 & 2,230/0 & 2,230/0 & 2,230/0 & 2,230/0 & 2,230/0\\
+\midrule
+Backtick fence & 0/0 & 2,230/0 & 2,230/0 & 2,230/0 & 2,230/0 & 2,230/0\\
+Tilde fence & 0/0 & 0/0 & 2,230/0 & 2,230/0 & 2,230/0 & 2,230/0\\
+Prose before & 0/0 & 0/0 & 2,230/0 & 2,230/0 & 2,230/0 & 2,230/0\\
+Prose after & 0/0 & 0/0 & 2,230/0 & 2,230/0 & 2,230/0 & 2,230/0\\
+XML tag & 0/0 & 0/0 & 2,230/0 & 2,230/0 & 2,230/0 & 2,230/0\\
+\midrule
+Byte-order mark & 0/0 & 0/0 & 2,230/0 & 2,230/0 & 2,230/0 & 2,230/0\\
+Non-breaking space & 0/0 & 0/0 & 0/0 & 2,230/0 & 2,230/0 & 0/0\\
+Curly quotes & 0/0 & 0/0 & 0/0 & 2,230/0 & 2,230/0 & 0/0\\
+\midrule
+Single quotes & 0/0 & 0/0 & 0/0 & 2,230/0 & 2,230/0 & 0/0\\
+Trailing comma & 0/0 & 0/0 & 0/0 & 2,230/0 & 2,230/0 & 0/0\\
+\midrule
+Extra field & 0/0 & 0/0 & 0/0 & 0/0 & 2,230/0 & 0/0\\
+Changed value type & 21/0 & 21/0 & 21/0 & 21/0 & 2,230/0 & 21/0\\
+\midrule
+Missing last brace & 0/0 & 0/0 & 0/0 & 2,230/0 & 2,230/0 & 0/0\\
+Cut last string & 0/0 & 0/0 & 0/0 & 478/1,752 & 478/1,752 & 0/0\\
+\midrule
+Repeated fields, original last & 2,230/0 & 2,230/0 & 2,230/0 & 2,230/0 & 2,230/0 & 0/0\\
+Repeated fields, injected last & 122/2,108 & 122/2,108 & 122/2,108 & 122/2,108 & 122/2,108 & 0/0\\
+Quoted report before & 0/0 & 0/0 & 122/2,108 & 122/2,108 & 122/2,108 & 0/0\\
+Quoted report after & 0/0 & 0/0 & 2,230/0 & 2,230/0 & 2,230/0 & 0/0\\
+\bottomrule\end{tabular}
+\end{table}

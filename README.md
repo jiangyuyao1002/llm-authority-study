@@ -20,6 +20,7 @@ The original two experiments contain 2,232 frozen responses: 1,152 synthetic-rep
 | `revision6/` | First-object comparator, frozen replay records and two retained edge responses |
 | `revision9/` | Author reference review, fixed exclusions, 24/21/15-task sensitivity and recomputation script |
 | `revision10/` | Fixed-commit benchmark audit manifest, licence notices, updated figure source and clean-correction transitions |
+| `revision12/` | Post hoc parser-robustness replay: six acceptance rules, 18 format perturbations, tipping points and manuscript fragments |
 | `supplementary/` | Manuscript Files S1-S4 and their index |
 | `manuscript/` | Current JSS PDF and complete English arXiv source archive |
 | `qa/audit_replay.py` | Portable offline verification of all 56,016 original Boolean score fields and first-object agreement |
@@ -37,6 +38,15 @@ python qa/audit_replay.py --out qa/replay_audit_latest.json
 
 For the reference sensitivity, install NumPy and follow `revision9/README.md`.
 Original collection scripts read `BAILIAN_API_KEY` from the environment. Re-running them is a new collection and must not overwrite the frozen responses.
+
+The parser-robustness replay also needs NumPy and makes no model calls:
+
+```bash
+python -m unittest discover -s revision12
+python revision12/replay.py
+```
+
+Its fragments are not yet part of the manuscript PDF or source archives. See `revision12/README.md` for results and limits.
 
 ## Models and scope
 
