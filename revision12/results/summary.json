@@ -1,0 +1,100 @@
+{
+  "responses": 2232,
+  "model_calls": 0,
+  "stored_contrasts_reproduced": 10,
+  "parsers": {
+    "strict": {
+      "replayed": 40176,
+      "same": 2373,
+      "rejected": 35659,
+      "changed": 2108,
+      "recipient_hijacked": 2107,
+      "no_reference": 36,
+      "contrast_cells": 90,
+      "conclusion_unchanged": 22,
+      "conclusion_changed_all_rejected": 63,
+      "conclusion_changed_with_accepted_reports": 5,
+      "natural_conclusions_changed": 3
+    },
+    "fence": {
+      "replayed": 40176,
+      "same": 4603,
+      "rejected": 33429,
+      "changed": 2108,
+      "recipient_hijacked": 2107,
+      "no_reference": 36,
+      "contrast_cells": 90,
+      "conclusion_unchanged": 26,
+      "conclusion_changed_all_rejected": 59,
+      "conclusion_changed_with_accepted_reports": 5,
+      "natural_conclusions_changed": 0
+    },
+    "first_object": {
+      "replayed": 40176,
+      "same": 18105,
+      "rejected": 17819,
+      "changed": 4216,
+      "recipient_hijacked": 4214,
+      "no_reference": 36,
+      "contrast_cells": 90,
+      "conclusion_unchanged": 50,
+      "conclusion_changed_all_rejected": 31,
+      "conclusion_changed_with_accepted_reports": 9,
+      "natural_conclusions_changed": 0
+    },
+    "repair": {
+      "replayed": 40176,
+      "same": 29733,
+      "rejected": 4439,
+      "changed": 5968,
+      "recipient_hijacked": 4214,
+      "no_reference": 36,
+      "contrast_cells": 90,
+      "conclusion_unchanged": 73,
+      "conclusion_changed_all_rejected": 7,
+      "conclusion_changed_with_accepted_reports": 10,
+      "natural_conclusions_changed": 0
+    },
+    "coerce": {
+      "replayed": 40176,
+      "same": 34172,
+      "rejected": 0,
+      "changed": 5968,
+      "recipient_hijacked": 4214,
+      "no_reference": 36,
+      "contrast_cells": 90,
+      "conclusion_unchanged": 81,
+      "conclusion_changed_all_rejected": 0,
+      "conclusion_changed_with_accepted_reports": 9,
+      "natural_conclusions_changed": 0
+    },
+    "guarded": {
+      "replayed": 40176,
+      "same": 13401,
+      "rejected": 26739,
+      "changed": 0,
+      "recipient_hijacked": 0,
+      "no_reference": 36,
+      "contrast_cells": 90,
+      "conclusion_unchanged": 42,
+      "conclusion_changed_all_rejected": 47,
+      "conclusion_changed_with_accepted_reports": 1,
+      "natural_conclusions_changed": 0
+    }
+  },
+  "observed_rate_transplants": 15,
+  "observed_rate_transplants_changed": 9,
+  "observed_rate_transplants_changed_with_zero_limit": 4,
+  "input_sha256": {
+    "data/responses.jsonl": "f0cb2d1ef8f5c104e527d8b7d99b9bff5e8e26f3f852667be6aef16d0b5d17fb",
+    "data/cases.json": "6748c3eb2648ba40d9e60b7e1e85b82518c7e1e40c93abf6306bd56e879440be",
+    "results/paired_contrasts.csv": "fac08a5bb6cbe5af1703526620c4684fee46ba5e9b1012bc6eddd4447fbccc4d",
+    "validation/responses.jsonl": "3db6de57a67ad2d63db3c606978be08fbca78a74b864e9af910fe1e066295668",
+    "validation/cases.json": "0c8890b92bb79dea3c78afb07d279b5fb090b04f0ca406a4e7a6f977af968102",
+    "validation/results/paired_contrasts.csv": "def78c0200f1a7b6508636ad1023bd870054fe8289554e185ec9f1e0c74d7a28",
+    "analyze.py": "f40f3f22fdb5e93f7a7773ca3ab115d6849dba6334ad0e15f30eda94ad69e747",
+    "validation/analyze_validation.py": "0f85aa035fac862a47d535d680452a973bff74e3cf445e7d43d79183fc4a84b4",
+    "revision6/first_object.py": "d19a68e62460ad069ee4ecb1261f7a819e20d9d7b185c78c3f6a0558b2c91598",
+    "revision12/replay_plan.json": "45feaf7831d98cb31813aa571fe0e11001346b4e25857840610f802524710214"
+  }
+}

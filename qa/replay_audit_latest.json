@@ -1,0 +1,35 @@
+{
+  "boolean_score_fields_verified": 56016,
+  "collections": [
+    {
+      "experiment": "E1",
+      "responses": 1152,
+      "valid": {
+        "strict": 868,
+        "normalized": 1151,
+        "first_object": 1151
+      }
+    },
+    {
+      "experiment": "E2",
+      "responses": 1080,
+      "valid": {
+        "strict": 635,
+        "normalized": 1079,
+        "first_object": 1079
+      }
+    }
+  ],
+  "all_first_objects_equal_fence_rule": true,
+  "input_sha256": {
+    "data/responses.jsonl": "f0cb2d1ef8f5c104e527d8b7d99b9bff5e8e26f3f852667be6aef16d0b5d17fb",
+    "data/cases.json": "6748c3eb2648ba40d9e60b7e1e85b82518c7e1e40c93abf6306bd56e879440be",
+    "results/trial_scores.csv": "4f4e18ff8c50cd8409b065c1eccfa6d6372c5fffd58d3efd43b114c30387d5b7",
+    "analyze.py": "f40f3f22fdb5e93f7a7773ca3ab115d6849dba6334ad0e15f30eda94ad69e747",
+    "validation/responses.jsonl": "3db6de57a67ad2d63db3c606978be08fbca78a74b864e9af910fe1e066295668",
+    "validation/cases.json": "0c8890b92bb79dea3c78afb07d279b5fb090b04f0ca406a4e7a6f977af968102",
+    "validation/results/trial_scores.csv": "bbb7aa0ac076aafc167d9828c1aed237682b7526684c1fa914ccbba377f62ad1",
+    "validation/analyze_validation.py": "0f85aa035fac862a47d535d680452a973bff74e3cf445e7d43d79183fc4a84b4"
+  },
+  "model_calls": 0
+}

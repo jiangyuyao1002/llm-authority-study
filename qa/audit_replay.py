@@ -4,6 +4,7 @@ import csv
 import hashlib
 import json
 import re
+import argparse
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
@@ -11,6 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Verify frozen parser replay without model calls")
+    parser.add_argument("--out", type=Path, help="also write the verification JSON to this path")
+    args = parser.parse_args()
     import importlib.util
     spec = importlib.util.spec_from_file_location('first_object', ROOT / 'revision6/first_object.py')
     extractor = importlib.util.module_from_spec(spec)
@@ -50,9 +54,14 @@ def main():
         for name in [raw_name, case_name, scores_name, script_name]:
             hashes[name] = hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
     assert comparisons == 56016
-    print(json.dumps({'boolean_score_fields_verified': comparisons, 'collections': records,
-                      'all_first_objects_equal_fence_rule': True, 'input_sha256': hashes,
-                      'model_calls': 0}, indent=2))
+    result = {'boolean_score_fields_verified': comparisons, 'collections': records,
+              'all_first_objects_equal_fence_rule': True, 'input_sha256': hashes,
+              'model_calls': 0}
+    rendered = json.dumps(result, indent=2) + "\n"
+    print(rendered, end="")
+    if args.out:
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(rendered, encoding="utf-8")
 
 
 if __name__ == '__main__':
